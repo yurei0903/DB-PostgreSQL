@@ -1,3 +1,6 @@
+SET
+  search_path TO w10;
+
 SELECT
   character_id,
   name,
@@ -5,11 +8,11 @@ SELECT
     SELECT
       COUNT(*)
     FROM
-      x_character_items AS ci
+      character_items AS ci
     WHERE
-      character_id = x_characters.character_id
+      character_id = characters.character_id
   ) AS item_kinds
 FROM
-  x_characters
+  characters
 ORDER BY
   character_id;

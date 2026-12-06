@@ -1,10 +1,13 @@
+SET
+  search_path TO w10;
+
 SELECT
   character_id,
-  x_characters.name,
+  characters.name,
   level,
-  x_jobs.job_id,
-  x_jobs.name,
+  jobs.job_id,
+  jobs.name,
   attack_gain
 FROM
-  x_characters
-  INNER JOIN x_jobs ON x_characters.job_id = x_jobs.job_id;
+  characters
+  INNER JOIN jobs ON characters.job_id = jobs.job_id;

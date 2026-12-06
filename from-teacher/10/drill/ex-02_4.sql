@@ -1,16 +1,19 @@
+SET
+  search_path TO w10;
+
 SELECT
   character_id,
   name,
   job_id,
   deleted_at
 FROM
-  x_characters
+  characters
 WHERE
   job_id IN (
     SELECT
       job_id
     FROM
-      x_jobs
+      jobs
     WHERE
       name IN ('Wizard', 'Priest')
   ) AND

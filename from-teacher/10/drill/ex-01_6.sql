@@ -1,6 +1,9 @@
+SET
+  search_path TO w10;
+
 SELECT
   job_id
 FROM
-  x_jobs
+  jobs
 WHERE
   name = 'Priest';

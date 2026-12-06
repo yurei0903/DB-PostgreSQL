@@ -1,7 +1,10 @@
+SET
+  search_path TO w10;
+
 SELECT
   job_id,
   name
 FROM
-  x_jobs
+  jobs
 ORDER BY
   job_id;

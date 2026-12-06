@@ -1,3 +1,6 @@
+SET
+  search_path TO w10;
+
 SELECT
   guild_id,
   name,
@@ -5,19 +8,19 @@ SELECT
     SELECT
       name
     FROM
-      x_characters
+      characters
     WHERE
-      character_id = x_guilds.owner_id
+      character_id = guilds.owner_id
   ) AS "owner_name",
   (
     SELECT
       level
     FROM
-      x_characters
+      characters
     WHERE
-      character_id = x_guilds.owner_id
+      character_id = guilds.owner_id
   ) AS "owner_level"
 FROM
-  x_guilds
+  guilds
 ORDER BY
   guild_id;

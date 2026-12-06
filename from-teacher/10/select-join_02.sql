@@ -1,3 +1,6 @@
+SET
+  search_path TO w10;
+
 SELECT
   c.character_id,
   c.name,
@@ -6,5 +9,5 @@ SELECT
   j.name,
   j.attack_gain
 FROM
-  x_characters AS c
-  JOIN x_jobs AS j ON c.job_id = j.job_id;
+  characters AS c
+  JOIN jobs AS j ON c.job_id = j.job_id;
