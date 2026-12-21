@@ -15,7 +15,7 @@ FROM
   jobs AS j
   LEFT JOIN characters AS c ON j.job_id = c.job_id
 WHERE
-  c.deleted_at IS NULL -- ◀ WHERE句で論理削除されていないキャラだけを選択
+  c.deleted_at IS NULL -- ◀ deleted_at が NULL の行だけを抽出
 ORDER BY
   j.job_id,
   c.character_id;
@@ -30,7 +30,7 @@ FROM
   jobs AS j
   LEFT JOIN characters AS c ON j.job_id = c.job_id
 WHERE
-  c.deleted_at IS NULL -- ◀ WHERE句で論理削除されていないキャラだけを選択
+  c.deleted_at IS NULL -- ◀ deleted_at が NULL の行だけを抽出
 GROUP BY
   j.job_id
 ORDER BY

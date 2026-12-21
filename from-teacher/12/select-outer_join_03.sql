@@ -14,7 +14,7 @@ FROM
   jobs AS j
   LEFT JOIN characters AS c ON (
     j.job_id = c.job_id AND
-    c.deleted_at IS NULL -- ◀ ON句で論理削除してないキャラのみを選択
+    c.deleted_at IS NULL -- ◀ 論理削除されていないキャラだけを結合対象とする
   ) -- ◀ 括弧は省略可
 ORDER BY
   j.job_id,
@@ -29,7 +29,7 @@ FROM
   jobs AS j
   LEFT JOIN characters AS c ON (
     j.job_id = c.job_id AND
-    c.deleted_at IS NULL -- ◀ ON句で論理削除してないキャラのみを選択
+    c.deleted_at IS NULL -- ◀ 論理削除されていないキャラだけを結合対象とする
   ) -- ◀ 括弧は省略可
 GROUP BY
   j.job_id
