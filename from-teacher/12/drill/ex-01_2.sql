@@ -15,7 +15,10 @@ FROM
       c.character_id = ci.character_id AND
       c.deleted_at IS NULL
     )
-  ) ON i.item_id = ci.item_id
+  ) ON (
+    i.item_id = ci.item_id AND
+    ci.qty > 0
+  )
 ORDER BY
   i.item_id,
   c.character_id;
